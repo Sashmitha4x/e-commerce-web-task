@@ -35,12 +35,6 @@ export default function AuthView({
     setSubmitting(false);
   };
 
-  const handleFillAdminCredentials = () => {
-    setMode("signin");
-    setEmail("admin@auspify.com");
-    setPassword("Admin@2026!");
-  };
-
   return (
     <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8 animate-fade-up">
       <section className="rounded-3xl bg-surface-container-lowest shadow-sm border border-outline-variant/25 overflow-hidden">
@@ -48,7 +42,7 @@ export default function AuthView({
           {/* Left Editorial Retail Showcase Panel (46%) */}
           <div className="w-full lg:w-[46%] bg-gradient-to-br from-secondary-fixed/30 via-surface-container-lowest to-surface-container-low p-5 sm:p-8 lg:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-r border-surface-container">
             <div>
-              {/* Brand & Commerce OS Header (Single-Line Pills — Never Wrap Mid-Badge) */}
+              {/* Brand & Commerce OS Header */}
               <div className="flex flex-wrap items-center justify-between gap-2 mb-6 sm:mb-8">
                 <div className="flex items-center gap-2 shrink-0">
                   <span className="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
@@ -170,7 +164,7 @@ export default function AuthView({
           {/* Right Authentication Card (54%) */}
           <div className="w-full lg:w-[54%] p-5 sm:p-8 lg:p-12 flex flex-col justify-between bg-surface-container-lowest">
             <div>
-              {/* Top Security Header (Single-line responsive) */}
+              {/* Top Security Header */}
               <div className="flex items-center justify-between gap-2 pb-5 mb-5 border-b border-surface-container">
                 <div className="flex items-center gap-1.5 text-on-surface-variant font-label-mono text-[10px] sm:text-label-mono min-w-0">
                   <span className="material-symbols-outlined text-[15px] text-on-tertiary-container shrink-0">
@@ -183,7 +177,7 @@ export default function AuthView({
                 </span>
               </div>
 
-              {/* Segmented Switcher (Equal Height, Single-Line on Mobile & Desktop!) */}
+              {/* Segmented Switcher */}
               <div className="p-1 bg-surface-container-low rounded-xl grid grid-cols-2 gap-1 mb-6">
                 <button
                   type="button"
@@ -457,7 +451,7 @@ export default function AuthView({
                 </span>
               </button>
 
-              {/* Verified Member Privileges Bento Grid */}
+              {/* Verified Member Privileges Bento Grid (No Admin Auto-Fill!) */}
               {mode === "signin" && (
                 <div className="mt-6 pt-6 border-t border-surface-container space-y-4 animate-fade-up">
                   <div className="flex items-center justify-between gap-2">
@@ -527,13 +521,9 @@ export default function AuthView({
                           <span className="font-headline-sm text-body-sm font-semibold text-primary truncate">
                             Admin Studio Access
                           </span>
-                          <button
-                            type="button"
-                            onClick={handleFillAdminCredentials}
-                            className="font-label-mono text-[10px] text-secondary-container hover:underline font-bold shrink-0 whitespace-nowrap"
-                          >
-                            Auto-Fill →
-                          </button>
+                          <span className="font-label-mono text-[9px] bg-surface-container px-2 py-0.5 rounded text-outline uppercase font-semibold shrink-0 whitespace-nowrap">
+                            RBAC Protected
+                          </span>
                         </div>
                         <span className="font-body-sm text-[11px] text-on-surface-variant block">
                           RBAC-protected inventory &amp; order fulfillment console.
