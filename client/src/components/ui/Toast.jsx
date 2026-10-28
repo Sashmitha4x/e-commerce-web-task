@@ -4,7 +4,7 @@ export default function Toast({ toast, onDismiss }) {
   if (!toast.visible) return null;
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-[120] max-w-sm w-full animate-pop-in">
+    <div className="fixed bottom-20 md:bottom-6 left-3 right-3 sm:left-auto sm:right-6 sm:w-full sm:max-w-sm z-[120] animate-pop-in">
       <div
         className={`p-4 rounded-2xl shadow-2xl border flex items-start gap-3 ${
           toast.isError
@@ -13,7 +13,7 @@ export default function Toast({ toast, onDismiss }) {
         }`}
       >
         <span
-          className={`material-symbols-outlined text-[20px] mt-0.5 ${
+          className={`material-symbols-outlined text-[20px] mt-0.5 shrink-0 ${
             toast.isError ? "text-error" : "text-tertiary-fixed"
           }`}
         >
@@ -24,7 +24,7 @@ export default function Toast({ toast, onDismiss }) {
             {toast.title}
           </p>
           <p
-            className={`font-body-sm text-body-sm mt-1 ${
+            className={`font-body-sm text-body-sm mt-1 break-words ${
               toast.isError ? "text-on-error-container" : "text-surface-container-high"
             }`}
           >
@@ -34,7 +34,7 @@ export default function Toast({ toast, onDismiss }) {
         <button
           type="button"
           onClick={onDismiss}
-          className="opacity-70 hover:opacity-100 transition-opacity"
+          className="opacity-70 hover:opacity-100 transition-opacity shrink-0"
         >
           <span className="material-symbols-outlined text-[16px]">close</span>
         </button>

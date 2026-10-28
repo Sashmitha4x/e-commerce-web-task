@@ -24,7 +24,9 @@ export default function SettingsView({
   const [city, setCity] = useState(user?.city || "");
   const [postalCountry, setPostalCountry] = useState(user?.postalCountry || "");
 
-  const [selectedCurrency, setSelectedCurrency] = useState(user?.currency || currency || "USD");
+  const [selectedCurrency, setSelectedCurrency] = useState(
+    user?.currency || currency || "USD"
+  );
   const [smsAlerts, setSmsAlerts] = useState(user?.smsAlerts ?? true);
   const [flashDropAlerts, setFlashDropAlerts] = useState(user?.flashDropAlerts ?? true);
   const [passkeySync, setPasskeySync] = useState(user?.passkeySync ?? true);
@@ -58,7 +60,9 @@ export default function SettingsView({
   const hasTypedConfirm = confirmPassword.length > 0;
   const passwordsMismatch = hasTypedConfirm && newPassword !== confirmPassword;
   const passwordsMatch =
-    newPassword.length >= 6 && confirmPassword.length >= 6 && newPassword === confirmPassword;
+    newPassword.length >= 6 &&
+    confirmPassword.length >= 6 &&
+    newPassword === confirmPassword;
 
   const handleSaveIdentity = (e) => {
     e.preventDefault();
@@ -138,7 +142,7 @@ export default function SettingsView({
                   </h3>
                   <p className="font-body-sm text-on-surface-variant mt-1">
                     Are you sure you want to clear all {ordersCount} order records from your
-                    personal account ledger? This action cannot be undone.
+                    personal account view?
                   </p>
                 </div>
               </div>
@@ -166,7 +170,7 @@ export default function SettingsView({
           document.body
         )}
 
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-8 space-y-8 animate-fade-up">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8 space-y-6 sm:space-y-8 animate-fade-up">
         {/* Workspace Header */}
         <div className="bg-surface-container-lowest rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2">
@@ -194,7 +198,6 @@ export default function SettingsView({
             </p>
           </div>
 
-          {/* Active Session Badge + Sign Out Button */}
           <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl sm:rounded-full bg-tertiary-container shadow-sm">
               <span className="w-2.5 h-2.5 rounded-full bg-tertiary-fixed animate-pulse shrink-0"></span>
@@ -210,7 +213,7 @@ export default function SettingsView({
             <button
               type="button"
               onClick={onLogout}
-              className="px-4 py-2.5 rounded-2xl sm:rounded-full bg-error-container text-on-error-container hover:bg-error hover:text-white font-body-sm font-semibold transition-colors flex items-center justify-center gap-1.5 shrink-0"
+              className="px-4 py-2.5 rounded-2xl sm:rounded-full bg-error-container text-on-error-container hover:bg-error hover:text-white font-body-sm font-semibold transition-colors flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap"
             >
               <span className="material-symbols-outlined text-[16px]">logout</span>
               <span>Sign Out</span>
@@ -220,18 +223,18 @@ export default function SettingsView({
 
         {/* Clean 2x2 Grid: 4 Core Modules */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-          {/* CARD 1: Personal Identity & Logistics */}
+          {/* CARD 1: Personal Identity & Contact */}
           <form
             onSubmit={handleSaveIdentity}
-            className="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col justify-between space-y-6"
+            className="bg-surface-container-lowest rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col justify-between space-y-6"
           >
             <div className="space-y-5">
-              <div className="flex items-center justify-between pb-4 border-b border-surface-container">
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-primary text-[22px]">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-surface-container">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="material-symbols-outlined text-primary text-[22px] shrink-0">
                     badge
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-headline-sm font-bold text-primary">
                       {user?.role === "admin"
                         ? "Administrator Identity & Contact"
@@ -244,7 +247,7 @@ export default function SettingsView({
                     </p>
                   </div>
                 </div>
-                <span className="bg-tertiary-container text-on-tertiary-container font-label-mono text-[10px] px-2.5 py-0.5 rounded-full uppercase">
+                <span className="bg-tertiary-container text-on-tertiary-container font-label-mono text-[10px] px-2.5 py-0.5 rounded-full uppercase whitespace-nowrap shrink-0">
                   Verified {user?.role}
                 </span>
               </div>
@@ -284,12 +287,11 @@ export default function SettingsView({
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Add your phone number (e.g. +94 71 234 5678)"
+                    placeholder="+94 71 234 5678"
                     className="w-full bg-surface-container-low px-3.5 py-2.5 rounded-xl font-body-md text-on-surface focus:outline-none focus:bg-white focus:ring-1 focus:ring-primary shadow-inner"
                   />
                 </div>
 
-                {/* Delivery Address Fields ONLY for Customers — Hidden for Admin! */}
                 {user?.role !== "admin" ? (
                   <>
                     <div className="space-y-1 sm:col-span-2">
@@ -331,7 +333,7 @@ export default function SettingsView({
                   </>
                 ) : (
                   <div className="sm:col-span-2 p-3.5 rounded-xl bg-surface-container-low flex items-center gap-2.5 text-body-sm text-on-surface-variant">
-                    <span className="material-symbols-outlined text-[18px] text-secondary-container">
+                    <span className="material-symbols-outlined text-[18px] text-secondary-container shrink-0">
                       admin_panel_settings
                     </span>
                     <span>
@@ -343,28 +345,28 @@ export default function SettingsView({
               </div>
             </div>
 
-            <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <button
                 type="submit"
-                className="bg-primary hover:bg-inverse-surface text-on-primary font-body-md font-medium px-5 py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.99]"
+                className="bg-primary hover:bg-inverse-surface text-on-primary font-body-md font-medium px-5 py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.99] whitespace-nowrap text-center"
               >
                 Save Profile Changes
               </button>
-              <span className="font-label-mono text-label-mono text-outline">
+              <span className="font-label-mono text-[11px] text-outline text-center sm:text-right">
                 Synced with MongoDB Atlas
               </span>
             </div>
           </form>
 
           {/* CARD 2: Currency & Telemetry Feeds */}
-          <div className="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col justify-between space-y-6">
+          <div className="bg-surface-container-lowest rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col justify-between space-y-6">
             <div className="space-y-5">
-              <div className="flex items-center justify-between pb-4 border-b border-surface-container">
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-primary text-[22px]">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-surface-container">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="material-symbols-outlined text-primary text-[22px] shrink-0">
                     tune
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-headline-sm font-bold text-primary">
                       Currency &amp; Telemetry Feeds
                     </h3>
@@ -373,7 +375,7 @@ export default function SettingsView({
                     </p>
                   </div>
                 </div>
-                <span className="bg-surface-container font-label-mono text-[10px] text-on-surface px-2.5 py-0.5 rounded-full uppercase font-medium">
+                <span className="bg-surface-container font-label-mono text-[10px] text-on-surface px-2.5 py-0.5 rounded-full uppercase font-medium whitespace-nowrap shrink-0">
                   Active: {selectedCurrency}
                 </span>
               </div>
@@ -396,12 +398,12 @@ export default function SettingsView({
                             : "bg-surface-container-low hover:bg-surface-container text-primary"
                         }`}
                       >
-                        <div className="flex flex-col">
+                        <div className="flex flex-col min-w-0">
                           <span className="font-price-md text-[14px] font-medium">
                             {c.symbol} {c.code}
                           </span>
                           <span
-                            className={`font-body-sm text-[11px] ${
+                            className={`font-body-sm text-[11px] truncate ${
                               active ? "text-surface-container-high" : "text-on-surface-variant"
                             }`}
                           >
@@ -409,11 +411,11 @@ export default function SettingsView({
                           </span>
                         </div>
                         {active ? (
-                          <span className="material-symbols-outlined text-tertiary-fixed text-[18px]">
+                          <span className="material-symbols-outlined text-tertiary-fixed text-[18px] shrink-0">
                             check_circle
                           </span>
                         ) : (
-                          <span className="w-3.5 h-3.5 rounded-full bg-surface-container-high"></span>
+                          <span className="w-3.5 h-3.5 rounded-full bg-surface-container-high shrink-0"></span>
                         )}
                       </button>
                     );
@@ -421,7 +423,6 @@ export default function SettingsView({
                 </div>
               </div>
 
-              {/* Mobile-Safe Notification Toggles */}
               <div className="space-y-3 pt-2">
                 <label className="font-label-mono text-[11px] uppercase text-outline font-medium">
                   Notification Channels
@@ -451,7 +452,7 @@ export default function SettingsView({
                     key={item.label}
                     className="flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low"
                   >
-                    <div className="pr-2">
+                    <div className="pr-2 min-w-0">
                       <span className="font-body-md font-medium text-primary block">
                         {item.label}
                       </span>
@@ -479,15 +480,16 @@ export default function SettingsView({
               </div>
             </div>
 
-            <div className="pt-4 flex items-center justify-between">
+            {/* Responsive Footer: Never squishes "Update Preferences" into 2 lines */}
+            <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={handleSavePreferences}
-                className="bg-primary hover:bg-inverse-surface text-white font-body-md font-medium px-5 py-2.5 rounded-xl transition-all shadow-xs"
+                className="bg-primary hover:bg-inverse-surface text-white font-body-md font-medium px-5 py-2.5 rounded-xl transition-all shadow-xs whitespace-nowrap text-center"
               >
                 Update Preferences
               </button>
-              <span className="font-label-mono text-label-mono text-outline">
+              <span className="font-label-mono text-[11px] text-outline text-center sm:text-right">
                 AUTO-SAVED TO CLOUD
               </span>
             </div>
@@ -496,15 +498,15 @@ export default function SettingsView({
           {/* CARD 3: Password & Credential Governance */}
           <form
             onSubmit={handlePasswordSubmit}
-            className="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col justify-between space-y-6"
+            className="bg-surface-container-lowest rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col justify-between space-y-6"
           >
             <div className="space-y-5">
-              <div className="flex items-center justify-between pb-4 border-b border-surface-container">
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-primary text-[22px]">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-surface-container">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="material-symbols-outlined text-primary text-[22px] shrink-0">
                     security
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-headline-sm font-bold text-primary">
                       Password &amp; Credential Governance
                     </h3>
@@ -513,14 +515,14 @@ export default function SettingsView({
                     </p>
                   </div>
                 </div>
-                <span className="bg-primary-fixed text-on-primary-fixed font-label-mono text-[10px] px-2.5 py-0.5 rounded-full uppercase font-medium">
+                <span className="bg-primary-fixed text-on-primary-fixed font-label-mono text-[10px] px-2.5 py-0.5 rounded-full uppercase font-medium whitespace-nowrap shrink-0">
                   256-BIT BCRYPT
                 </span>
               </div>
 
               {passwordError && (
                 <div className="p-3 rounded-xl bg-error-container/60 text-on-error-container text-body-sm flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[18px]">error</span>
+                  <span className="material-symbols-outlined text-[18px] shrink-0">error</span>
                   <span>{passwordError}</span>
                 </div>
               )}
@@ -598,7 +600,6 @@ export default function SettingsView({
                   </div>
                 </div>
 
-                {/* Live Validation Pill */}
                 {passwordsMismatch && (
                   <div className="p-3 rounded-xl bg-error-container/50 flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -613,16 +614,16 @@ export default function SettingsView({
                 )}
 
                 {passwordsMatch && (
-                  <div className="p-3 rounded-xl bg-tertiary-container/15 flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-tertiary-container/15 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-on-tertiary-container">
+                      <span className="material-symbols-outlined text-[18px] text-on-tertiary-container shrink-0">
                         verified
                       </span>
                       <span className="font-label-mono text-[11px] text-on-tertiary-container font-semibold">
                         Passphrases match perfectly • 256-bit encrypted
                       </span>
                     </div>
-                    <span className="font-label-mono text-[10px] text-outline">
+                    <span className="font-label-mono text-[10px] text-outline whitespace-nowrap">
                       ENTROPY: 92/100
                     </span>
                   </div>
@@ -630,10 +631,10 @@ export default function SettingsView({
               </div>
             </div>
 
-            <div className="pt-4 flex items-center justify-between">
+            <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <button
                 type="submit"
-                className="bg-primary hover:bg-inverse-surface text-on-primary font-body-md font-medium px-5 py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.99]"
+                className="bg-primary hover:bg-inverse-surface text-on-primary font-body-md font-medium px-5 py-2.5 rounded-xl transition-all shadow-sm active:scale-[0.99] whitespace-nowrap text-center"
               >
                 Update Security Credentials
               </button>
@@ -641,14 +642,15 @@ export default function SettingsView({
           </form>
 
           {/* CARD 4: Data Governance & Ledger Exports */}
-          <div className="bg-surface-container-lowest rounded-2xl p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col justify-between space-y-6">
+          <div className="bg-surface-container-lowest rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm border border-outline-variant/25 flex flex-col justify-between space-y-6">
             <div className="space-y-5">
-              <div className="flex items-center justify-between pb-4 border-b border-surface-container">
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-primary text-[22px]">
+              {/* Header with non-wrapping "AUDIT READY" pill */}
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-surface-container">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="material-symbols-outlined text-primary text-[22px] shrink-0">
                     receipt_long
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-headline-sm font-bold text-primary">
                       Data Governance &amp; Ledger Exports
                     </h3>
@@ -657,30 +659,34 @@ export default function SettingsView({
                     </p>
                   </div>
                 </div>
-                <span className="bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-[10px] px-2.5 py-0.5 rounded-full uppercase font-medium">
+                <span className="bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-[10px] px-2.5 py-0.5 rounded-full uppercase font-medium whitespace-nowrap shrink-0">
                   Audit Ready
                 </span>
               </div>
 
-              {/* Metrics Highlight Row */}
-              <div className="grid grid-cols-3 gap-3">
+              {/* Metrics Highlight Row (2 cols on mobile with full-width Lifetime Value so $3,733.80 never overflows!) */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div className="p-3 rounded-xl bg-surface-container-low text-center">
                   <span className="block font-label-mono text-[10px] text-outline uppercase">
                     Orders Filed
                   </span>
-                  <span className="font-price-lg font-bold text-primary">{ordersCount}</span>
+                  <span className="font-price-lg font-bold text-primary mt-0.5 block">
+                    {ordersCount}
+                  </span>
                 </div>
                 <div className="p-3 rounded-xl bg-surface-container-low text-center">
                   <span className="block font-label-mono text-[10px] text-outline uppercase">
                     Active Session
                   </span>
-                  <span className="font-price-lg font-bold text-on-tertiary-container">LIVE</span>
+                  <span className="font-price-lg font-bold text-on-tertiary-container mt-0.5 block">
+                    LIVE
+                  </span>
                 </div>
-                <div className="p-3 rounded-xl bg-surface-container-low text-center">
+                <div className="col-span-2 sm:col-span-1 p-3 rounded-xl bg-surface-container-low text-center overflow-hidden">
                   <span className="block font-label-mono text-[10px] text-outline uppercase">
                     Lifetime Value
                   </span>
-                  <span className="font-price-md font-bold text-secondary-container">
+                  <span className="font-price-md sm:text-lg font-bold text-secondary-container mt-0.5 block truncate">
                     {formatPrice(lifetimeValue, currency)}
                   </span>
                 </div>
@@ -688,11 +694,11 @@ export default function SettingsView({
 
               {/* Multi-Format Order Receipt Export */}
               <div className="p-4 rounded-xl bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-xs">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-xs shrink-0">
                     <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="font-body-md font-medium text-primary block leading-tight">
                       Consolidated Receipt Book
                     </span>
@@ -709,7 +715,7 @@ export default function SettingsView({
                 />
               </div>
 
-              {/* Clear Personal Orders Button (Protected by Portal Modal) */}
+              {/* Clear Personal Orders Button */}
               <div>
                 <button
                   type="button"
@@ -722,7 +728,7 @@ export default function SettingsView({
               </div>
             </div>
 
-            <div className="pt-4 flex items-center justify-between text-outline font-label-mono text-label-mono">
+            <div className="pt-4 flex items-center justify-between text-outline font-label-mono text-[10px] sm:text-label-mono">
               <span>GDPR / CCPA Compliant</span>
               <span>MongoDB Atlas Encrypted</span>
             </div>

@@ -7,7 +7,7 @@ export default function AuthView({
   onAuthenticate,
   onContinueAsGuest,
 }) {
-  const [mode, setMode] = useState("signin"); // "signin" | "register"
+  const [mode, setMode] = useState("signin");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -42,31 +42,31 @@ export default function AuthView({
   };
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-8 animate-fade-up">
+    <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8 animate-fade-up">
       <section className="rounded-3xl bg-surface-container-lowest shadow-sm border border-outline-variant/25 overflow-hidden">
         <div className="flex flex-col-reverse lg:flex-row">
           {/* Left Editorial Retail Showcase Panel (46%) */}
-          <div className="w-full lg:w-[46%] bg-gradient-to-br from-secondary-fixed/30 via-surface-container-lowest to-surface-container-low p-6 sm:p-8 lg:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-r border-surface-container">
+          <div className="w-full lg:w-[46%] bg-gradient-to-br from-secondary-fixed/30 via-surface-container-lowest to-surface-container-low p-5 sm:p-8 lg:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-r border-surface-container">
             <div>
-              {/* Brand & Commerce OS Header */}
-              <div className="flex items-center justify-between gap-2 mb-8">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+              {/* Brand & Commerce OS Header (Single-Line Pills — Never Wrap Mid-Badge) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-6 sm:mb-8">
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-secondary-container shrink-0"></span>
                   <span className="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">
                     AURA<span className="text-secondary-container">.</span>
                   </span>
-                  <span className="bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-label-mono px-2 py-0.5 rounded-full uppercase">
+                  <span className="bg-secondary-fixed text-on-secondary-fixed-variant font-label-mono text-[10px] px-2.5 py-0.5 rounded-full uppercase whitespace-nowrap">
                     by Auspify
                   </span>
                 </div>
-                <span className="bg-primary text-on-primary font-label-mono text-label-mono px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-tertiary-fixed animate-ping"></span>
+                <span className="bg-primary text-on-primary font-label-mono text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-tertiary-fixed animate-ping shrink-0"></span>
                   COMMERCE OS V4.0
                 </span>
               </div>
 
               {/* Headline & Subtext */}
-              <div className="space-y-3 mb-8">
+              <div className="space-y-3 mb-6 sm:mb-8">
                 <div className="inline-flex items-center gap-1.5 text-secondary-container font-label-mono text-label-mono tracking-widest uppercase">
                   <span>[ EDITION: 2026 STUDIO ]</span>
                 </div>
@@ -80,31 +80,31 @@ export default function AuthView({
               </div>
 
               {/* Hardware Visual Showcase Card */}
-              <div className="relative rounded-2xl overflow-hidden bg-surface-container shadow-md group mb-8">
+              <div className="relative rounded-2xl overflow-hidden bg-surface-container shadow-md group mb-6 sm:mb-8">
                 <img
-                  className="w-full h-56 sm:h-64 object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-52 sm:h-64 object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                   alt="Aura Flagship Studio Desk"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5JEQWbJ1kMtmRqzFSkp6wCDMMfSHpOTy5f4P1KtfXjQIOP13WlTdK5JUBx6mmvJ3i0knLGpsqIPmy6MQxfFG-pgqaSOjdPCWPwoioav2ihChGW54pd2vhlsJ7RK_6ZtKCSfSbgn9iBDn-ZgA4X8SWr9CNrey03EiR8g0vrWJxv98j-CH2xa5dX9cFtVx7RT3wSkQuunHgjo5PRP4CTr04-9DF7wwy8CQ2pW6UzikCrWUOeXrJ8tkz_w"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
-                <div className="absolute top-3 left-3">
-                  <span className="bg-surface-container-lowest/90 backdrop-blur-md font-label-mono text-label-mono text-primary px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
-                    <span className="w-2 h-2 rounded-full bg-secondary-container"></span>
-                    FLAGSHIP DROP // 097 • LIMITED TO 150 UNITS
+                <div className="absolute top-3 left-3 right-3">
+                  <span className="bg-surface-container-lowest/90 backdrop-blur-md font-label-mono text-[10px] text-primary px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 shadow-sm max-w-full truncate">
+                    <span className="w-2 h-2 rounded-full bg-secondary-container shrink-0"></span>
+                    <span className="truncate">FLAGSHIP DROP // 097 • LIMITED TO 150 UNITS</span>
                   </span>
                 </div>
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-primary font-label-mono text-label-mono">
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-on-primary font-label-mono text-label-mono">
                   <span className="truncate">AP-AUDIO-MK4 • STUDIO MONITOR PAIR</span>
-                  <span className="font-price-md text-surface-bright">$640.00</span>
+                  <span className="font-price-md text-surface-bright shrink-0">$640.00</span>
                 </div>
               </div>
 
               {/* 3 Floating Retail Architecture & Trust Cards */}
               <div className="space-y-3">
-                <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-start justify-between gap-3 hover:-translate-y-0.5 transition-transform duration-200">
-                  <div className="space-y-1">
+                <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-primary">
+                      <span className="material-symbols-outlined text-[18px] text-primary shrink-0">
                         database
                       </span>
                       <span className="font-headline-sm text-[14px] leading-5 font-semibold text-primary">
@@ -115,16 +115,16 @@ export default function AuthView({
                       Realtime distributed catalog cluster &amp; stock locking.
                     </p>
                   </div>
-                  <div className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label-mono text-[10px]">
+                  <div className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label-mono text-[10px] whitespace-nowrap">
                     <span className="w-1.5 h-1.5 rounded-full bg-tertiary-fixed animate-pulse"></span>
                     {isBackendLive ? `${latencyMs}ms` : "Fallback"}
                   </div>
                 </div>
 
-                <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-start justify-between gap-3 hover:-translate-y-0.5 transition-transform duration-200">
-                  <div className="space-y-1">
+                <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-primary">
+                      <span className="material-symbols-outlined text-[18px] text-primary shrink-0">
                         shield_person
                       </span>
                       <span className="font-headline-sm text-[14px] leading-5 font-semibold text-primary">
@@ -135,15 +135,15 @@ export default function AuthView({
                       Cryptographic claim validation &amp; isolated scopes.
                     </p>
                   </div>
-                  <span className="shrink-0 bg-surface-container text-on-surface font-label-mono text-[10px] px-2 py-1 rounded-full">
+                  <span className="shrink-0 bg-surface-container text-on-surface font-label-mono text-[10px] px-2.5 py-1 rounded-full whitespace-nowrap">
                     CUSTOMER &amp; ADMIN
                   </span>
                 </div>
 
-                <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-start justify-between gap-3 hover:-translate-y-0.5 transition-transform duration-200">
-                  <div className="space-y-1">
+                <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-[18px] text-primary">
+                      <span className="material-symbols-outlined text-[18px] text-primary shrink-0">
                         payments
                       </span>
                       <span className="font-headline-sm text-[14px] leading-5 font-semibold text-primary">
@@ -154,41 +154,41 @@ export default function AuthView({
                       Global auto-conversion with tax calculation.
                     </p>
                   </div>
-                  <span className="shrink-0 bg-primary-fixed text-on-primary-fixed font-label-mono text-[10px] px-2 py-1 rounded-full font-medium">
+                  <span className="shrink-0 bg-primary-fixed text-on-primary-fixed font-label-mono text-[10px] px-2.5 py-1 rounded-full font-medium whitespace-nowrap">
                     USD • LKR • EUR • GBP
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-8 flex items-center justify-between text-outline font-label-mono text-label-mono">
+            <div className="pt-6 sm:pt-8 flex items-center justify-between text-outline font-label-mono text-[10px] sm:text-label-mono">
               <span>HARDWARE CONSOLE #01</span>
               <span>SYSTEM HEALTH: 99.98%</span>
             </div>
           </div>
 
           {/* Right Authentication Card (54%) */}
-          <div className="w-full lg:w-[54%] p-6 sm:p-8 lg:p-12 flex flex-col justify-between bg-surface-container-lowest">
+          <div className="w-full lg:w-[54%] p-5 sm:p-8 lg:p-12 flex flex-col justify-between bg-surface-container-lowest">
             <div>
-              {/* Top Security Header */}
-              <div className="flex items-center justify-between pb-6 mb-6 border-b border-surface-container">
-                <div className="flex items-center gap-2 text-on-surface-variant font-label-mono text-label-mono">
-                  <span className="material-symbols-outlined text-[16px] text-on-tertiary-container">
+              {/* Top Security Header (Single-line responsive) */}
+              <div className="flex items-center justify-between gap-2 pb-5 mb-5 border-b border-surface-container">
+                <div className="flex items-center gap-1.5 text-on-surface-variant font-label-mono text-[10px] sm:text-label-mono min-w-0">
+                  <span className="material-symbols-outlined text-[15px] text-on-tertiary-container shrink-0">
                     lock
                   </span>
-                  <span>TLS 1.3 256-bit Encrypted Session</span>
+                  <span className="truncate">TLS 1.3 256-bit Encrypted Session</span>
                 </div>
-                <span className="bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-label-mono text-[10px]">
+                <span className="bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-label-mono text-[10px] whitespace-nowrap shrink-0">
                   NODE ID: SIN-01
                 </span>
               </div>
 
-              {/* Segmented Switcher */}
-              <div className="p-1 bg-surface-container-low rounded-xl flex items-center mb-6">
+              {/* Segmented Switcher (Equal Height, Single-Line on Mobile & Desktop!) */}
+              <div className="p-1 bg-surface-container-low rounded-xl grid grid-cols-2 gap-1 mb-6">
                 <button
                   type="button"
                   onClick={() => setMode("signin")}
-                  className={`flex-1 py-2.5 px-4 rounded-lg font-body-md font-medium transition-all text-center ${
+                  className={`h-10 px-3 rounded-lg font-body-sm sm:font-body-md font-medium transition-all flex items-center justify-center whitespace-nowrap ${
                     mode === "signin"
                       ? "bg-primary text-on-primary shadow-sm"
                       : "text-on-surface-variant hover:text-on-surface"
@@ -199,13 +199,14 @@ export default function AuthView({
                 <button
                   type="button"
                   onClick={() => setMode("register")}
-                  className={`flex-1 py-2.5 px-4 rounded-lg font-body-md font-medium transition-all text-center ${
+                  className={`h-10 px-3 rounded-lg font-body-sm sm:font-body-md font-medium transition-all flex items-center justify-center whitespace-nowrap ${
                     mode === "register"
                       ? "bg-primary text-on-primary shadow-sm"
                       : "text-on-surface-variant hover:text-on-surface"
                   }`}
                 >
-                  Create Customer Account
+                  <span className="sm:hidden">Create Account</span>
+                  <span className="hidden sm:inline">Create Customer Account</span>
                 </button>
               </div>
 
@@ -284,11 +285,11 @@ export default function AuthView({
 
                 {/* Email Field */}
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <label className="font-label-mono text-label-mono text-primary uppercase font-medium">
                       Email Identifier
                     </label>
-                    <span className="font-label-mono text-[10px] text-on-tertiary-container bg-tertiary-container/15 px-1.5 py-0.5 rounded">
+                    <span className="font-label-mono text-[10px] text-on-tertiary-container bg-tertiary-container/15 px-1.5 py-0.5 rounded whitespace-nowrap">
                       JWT Encrypted
                     </span>
                   </div>
@@ -350,7 +351,7 @@ export default function AuthView({
                           AUTO-FX LOCK
                         </span>
                       </div>
-                      <div className="grid grid-cols-4 gap-2">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {Object.values(CURRENCIES).map((c) => (
                           <button
                             key={c.code}
@@ -373,7 +374,7 @@ export default function AuthView({
                         Default Delivery Street Address
                       </label>
                       <div className="flex items-center bg-surface-container-low rounded-xl px-3.5 py-2.5 text-on-surface shadow-inner">
-                        <span className="material-symbols-outlined text-outline text-[18px] mr-2">
+                        <span className="material-symbols-outlined text-outline text-[18px] mr-2 shrink-0">
                           location_on
                         </span>
                         <input
@@ -427,7 +428,7 @@ export default function AuthView({
               {/* Guest Storefront Preview Divider */}
               <div className="relative my-6 flex items-center justify-center">
                 <div className="w-full h-px bg-surface-container-high"></div>
-                <span className="absolute bg-surface-container-lowest px-3 font-label-mono text-[10px] uppercase tracking-wider text-outline">
+                <span className="absolute bg-surface-container-lowest px-3 font-label-mono text-[10px] uppercase tracking-wider text-outline whitespace-nowrap">
                   OR EXPLORE STOREFRONT AS GUEST
                 </span>
               </div>
@@ -435,14 +436,14 @@ export default function AuthView({
               <button
                 type="button"
                 onClick={onContinueAsGuest}
-                className="w-full p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all text-left flex items-center justify-between group shadow-xs active:scale-[0.99]"
+                className="w-full p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all text-left flex items-center justify-between gap-3 group shadow-xs active:scale-[0.99]"
               >
-                <div className="pr-3">
-                  <div className="flex items-center gap-2 mb-1">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 mb-1.5">
                     <span className="font-headline-sm text-[15px] font-semibold text-primary">
                       🛍️ Continue Guest Storefront Preview
                     </span>
-                    <span className="bg-tertiary-container text-on-tertiary-container font-label-mono text-[10px] px-2 py-0.5 rounded-full font-medium">
+                    <span className="bg-tertiary-container text-on-tertiary-container font-label-mono text-[10px] px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap shrink-0">
                       Guest Mode
                     </span>
                   </div>
@@ -456,16 +457,14 @@ export default function AuthView({
                 </span>
               </button>
 
-              {/* =================================================================
-                  VERIFIED MEMBER PRIVILEGES BENTO GRID (Fills Sign-In Space Cleanly)
-                 ================================================================= */}
+              {/* Verified Member Privileges Bento Grid */}
               {mode === "signin" && (
                 <div className="mt-6 pt-6 border-t border-surface-container space-y-4 animate-fade-up">
-                  <div className="flex items-center justify-between">
-                    <span className="font-label-mono text-[11px] uppercase tracking-wider text-outline font-semibold">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-label-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-outline font-semibold">
                       Verified Client Privileges &amp; Telemetry
                     </span>
-                    <span className="font-label-mono text-[10px] text-secondary-container font-semibold">
+                    <span className="font-label-mono text-[10px] text-secondary-container font-semibold whitespace-nowrap shrink-0">
                       INCLUDED FREE
                     </span>
                   </div>
@@ -531,7 +530,7 @@ export default function AuthView({
                           <button
                             type="button"
                             onClick={handleFillAdminCredentials}
-                            className="font-label-mono text-[10px] text-secondary-container hover:underline font-bold shrink-0"
+                            className="font-label-mono text-[10px] text-secondary-container hover:underline font-bold shrink-0 whitespace-nowrap"
                           >
                             Auto-Fill →
                           </button>
@@ -546,7 +545,7 @@ export default function AuthView({
               )}
             </div>
 
-            <div className="pt-6 mt-6 border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-2 text-outline font-label-mono text-label-mono">
+            <div className="pt-6 mt-6 border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-2 text-outline font-label-mono text-[10px] sm:text-label-mono">
               <span className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
                 AURA ENCRYPTION KEY: RSA-4096

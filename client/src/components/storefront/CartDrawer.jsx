@@ -50,39 +50,39 @@ export default function CartDrawer({
         className="absolute inset-0 bg-primary-container/45 backdrop-blur-md transition-opacity cursor-pointer"
       />
 
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-[420px] bg-surface-container-lowest shadow-2xl flex flex-col justify-between animate-slide-right">
+      <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-screen max-w-[420px] bg-surface-container-lowest shadow-2xl flex flex-col justify-between animate-slide-right overflow-hidden">
           {/* Cart Drawer Header */}
-          <div className="p-6 bg-surface-container-lowest flex items-center justify-between border-b border-surface-container">
-            <div className="flex items-center gap-2.5">
-              <h2 className="font-headline-md text-headline-md font-bold text-primary">
+          <div className="p-4 sm:p-6 bg-surface-container-lowest flex items-center justify-between gap-2 border-b border-surface-container">
+            <div className="flex items-center gap-2 min-w-0">
+              <h2 className="font-headline-md text-xl sm:text-headline-md font-bold text-primary truncate">
                 Your Shopping Bag
               </h2>
-              <span className="font-label-mono text-label-mono bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded-full font-bold">
+              <span className="font-label-mono text-label-mono bg-secondary-fixed text-on-secondary-fixed-variant px-2.5 py-0.5 rounded-full font-bold shrink-0 whitespace-nowrap">
                 {cartSummary.itemCount} items
               </span>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-colors shrink-0"
             >
               <span className="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
 
           {/* Free Shipping Progress Bar */}
-          <div className="px-6 py-3 bg-tertiary-fixed-dim/20 flex flex-col gap-1.5">
-            <div className="flex items-center justify-between text-body-sm">
-              <span className="font-medium text-tertiary-container flex items-center gap-1.5">
-                <span>🎉</span>
-                <span>
+          <div className="px-4 sm:px-6 py-3 bg-tertiary-fixed-dim/20 flex flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2 text-body-sm">
+              <span className="font-medium text-tertiary-container flex items-center gap-1.5 min-w-0 truncate">
+                <span className="shrink-0">🎉</span>
+                <span className="truncate">
                   {cartSummary.freeShippingProgress >= 100
                     ? "Free Express Worldwide Delivery Unlocked!"
-                    : `Add ${formatPrice(150 - cartSummary.subtotal, currency)} more for Free Express Shipping`}
+                    : `Add ${formatPrice(150 - cartSummary.subtotal, currency)} for Free Shipping`}
                 </span>
               </span>
-              <span className="font-label-mono text-label-mono font-bold text-on-tertiary-container">
+              <span className="font-label-mono text-label-mono font-bold text-on-tertiary-container shrink-0">
                 {cartSummary.freeShippingProgress}%
               </span>
             </div>
@@ -95,7 +95,7 @@ export default function CartDrawer({
           </div>
 
           {/* Cart Items List */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-surface-container">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 divide-y divide-surface-container">
             {cart.length === 0 ? (
               <div className="py-16 text-center flex flex-col items-center gap-2">
                 <span className="material-symbols-outlined text-[40px] text-outline">
@@ -108,8 +108,8 @@ export default function CartDrawer({
               </div>
             ) : (
               cart.map((item) => (
-                <div key={item.sku} className="pt-4 first:pt-0 flex gap-4">
-                  <div className="w-20 h-20 rounded-xl bg-surface-container-low p-2 shrink-0 flex items-center justify-center">
+                <div key={item.sku} className="pt-4 first:pt-0 flex gap-3.5 min-w-0">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-surface-container-low p-2 shrink-0 flex items-center justify-center">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -117,27 +117,29 @@ export default function CartDrawer({
                     />
                   </div>
                   <div className="flex-1 flex flex-col justify-between min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
+                    {/* min-w-0 flex-1 prevents long titles from pushing the delete icon off screen */}
+                    <div className="flex items-start justify-between gap-2 min-w-0">
+                      <div className="min-w-0 flex-1">
                         <h4 className="font-headline-sm text-body-md font-semibold text-primary truncate">
                           {item.title}
                         </h4>
-                        <span className="font-label-mono text-[10px] text-outline block">
+                        <span className="font-label-mono text-[10px] text-outline block truncate">
                           SKU: #{item.sku}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => onRemove(item.sku)}
-                        className="text-outline hover:text-error transition-colors"
+                        className="w-7 h-7 rounded-lg hover:bg-error-container/50 text-outline hover:text-error flex items-center justify-center transition-colors shrink-0"
+                        title="Remove Item"
                       >
                         <span className="material-symbols-outlined text-[16px]">delete</span>
                       </button>
                     </div>
 
-                    <div className="flex items-center justify-between mt-2">
+                    <div className="flex items-center justify-between gap-2 mt-2">
                       {/* Tactile Stepper */}
-                      <div className="inline-flex items-center bg-surface-container-low rounded-lg p-0.5">
+                      <div className="inline-flex items-center bg-surface-container-low rounded-lg p-0.5 shrink-0">
                         <button
                           type="button"
                           onClick={() => onUpdateQty(item.sku, -1)}
@@ -156,7 +158,7 @@ export default function CartDrawer({
                           +
                         </button>
                       </div>
-                      <span className="font-price-md text-price-md font-bold text-primary">
+                      <span className="font-price-md text-price-md font-bold text-primary truncate">
                         {formatPrice(item.price * item.quantity, currency)}
                       </span>
                     </div>
@@ -167,7 +169,7 @@ export default function CartDrawer({
           </div>
 
           {/* Order Breakdown & Express Checkout Footer */}
-          <div className="p-6 bg-surface-container-low/60 flex flex-col gap-4 border-t border-surface-container">
+          <div className="p-4 sm:p-6 bg-surface-container-low/60 flex flex-col gap-3.5 border-t border-surface-container">
             <div className="space-y-1.5 text-body-sm">
               <div className="flex justify-between text-on-surface-variant">
                 <span>Subtotal</span>
@@ -197,7 +199,7 @@ export default function CartDrawer({
               </div>
             </div>
 
-            {/* Destination & Payment Pill (Shown when logged in) */}
+            {/* Destination & Payment Pill */}
             {user ? (
               <div className="bg-surface-container-lowest p-3 rounded-xl shadow-xs flex flex-col gap-2">
                 <div className="flex items-center justify-between text-body-sm gap-2">
@@ -227,12 +229,7 @@ export default function CartDrawer({
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between text-body-sm pt-2 border-t border-surface-container">
-                  <div className="flex items-center gap-2 w-full">
-                    <span className="material-symbols-outlined text-outline text-[18px]">
-                      credit_card
-                    </span>
-                    <div className="pt-2 border-t border-surface-container">
+                <div className="pt-2 border-t border-surface-container">
                   <AuraSelect
                     value={paymentMethod}
                     onChange={setPaymentMethod}
@@ -240,19 +237,17 @@ export default function CartDrawer({
                     icon="credit_card"
                   />
                 </div>
-                  </div>
-                </div>
               </div>
             ) : (
               <div className="bg-secondary-fixed/50 p-3 rounded-xl text-body-sm text-on-secondary-fixed flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px] text-secondary-container">
+                <span className="material-symbols-outlined text-[18px] text-secondary-container shrink-0">
                   lock
                 </span>
                 <span>Sign in or create a customer account to complete your order.</span>
               </div>
             )}
 
-            {/* Electric Sunset Coral Checkout CTA (Locked during submission!) */}
+            {/* Electric Sunset Coral Checkout CTA */}
             <button
               type="button"
               disabled={cart.length === 0 || isPlacingOrder}
@@ -280,7 +275,7 @@ export default function CartDrawer({
             </button>
 
             <p className="text-center font-label-mono text-[10px] text-outline flex items-center justify-center gap-1.5">
-              <span className="material-symbols-outlined text-[14px]">lock</span>
+              <span className="material-symbols-outlined text-[14px] shrink-0">lock</span>
               <span>256-bit AES End-to-End Encryption • 30-Day Return Guarantee</span>
             </p>
           </div>
